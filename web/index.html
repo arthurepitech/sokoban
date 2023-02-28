@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>my_sokoban: a box-pushing puzzle in C, played in your browser</title>
+    <meta name="description" content="my_sokoban, the Epitech warehouse game written in C with ncurses, compiled to WebAssembly. Play its original levels, or your own map, with the rules of the C program." />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0c10" />
+    <meta property="og:title" content="my_sokoban, in your browser" />
+    <meta property="og:description" content="A box-pushing puzzle written in C for the terminal, running in WebAssembly." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#play">Skip to the game</a>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./favicon.svg" alt="" width="28" height="28" />
+          <span class="brand__name">my_sokoban</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Sections">
+          <a href="#rules">Rules</a>
+          <a href="#play">Play</a>
+          <a href="#architecture">How it works</a>
+        </nav>
+        <ul class="topbar__links" aria-label="Elsewhere">
+          <li><a class="subject-link" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-1/B-PSU-100/My_sokoban/My_sokoban/B-PSU-100_my_sokoban.pdf" target="_blank" rel="noopener noreferrer" aria-label="The Epitech subject: PDF in Studio-17/Epitech-Subjects on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span class="subject-link__label">Subject</span></a></li>
+          <li><a class="icon-link" href="https://github.com/arthurepitech/sokoban" target="_blank" rel="noopener noreferrer" aria-label="Source code on GitHub (opens in a new tab)" title="Source code on GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg></a></li>
+          <li><a class="icon-link" href="https://www.linkedin.com/in/arthur-dossantos-tech/" target="_blank" rel="noopener noreferrer" aria-label="Arthur Dos Santos on LinkedIn (opens in a new tab)" title="Arthur Dos Santos on LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg></a></li>
+        </ul>
+      </div>
+    </header>
+
+    <div class="page">
+      <main id="top">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__text">
+            <p class="eyebrow">A box-pushing puzzle in C, played in your browser</p>
+            <h1 id="hero-title">my<span>_</span>sokoban</h1>
+            <p class="lede">
+              You are the warehouse keeper: push every box <code class="glyph glyph--box">X</code>
+              onto a storage location <code class="glyph glyph--goal">O</code>, one square at a
+              time, never pulling. my_sokoban is the school version, written in C for the
+              terminal with ncurses. The same C code runs this page.
+            </p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#play">Play now</a>
+              <a class="button" href="#rules">The subject's rules</a>
+            </div>
+            <p class="hero__privacy">Your progress stays in this browser. Nothing is sent anywhere.</p>
+          </div>
+          <section class="project-card" aria-label="About the project">
+            <dl>
+              <div>
+                <dt>School</dt>
+                <dd><span class="tag tag--accent">Epitech</span><span class="tag">Tek1</span></dd>
+              </div>
+              <div>
+                <dt>Timeline</dt>
+                <dd><span class="tag">2023</span></dd>
+              </div>
+              <div>
+                <dt>Team</dt>
+                <dd><span class="tag">Solo</span></dd>
+              </div>
+              <div>
+                <dt>Stack</dt>
+                <dd><span class="tag">C11</span><span class="tag">ncurses</span><span class="tag">Emscripten</span><span class="tag">WebAssembly</span><span class="tag">TypeScript</span></dd>
+              </div>
+              <div>
+                <dt>Skills</dt>
+                <dd><span class="tag">Terminal programs</span><span class="tag">Search algorithms</span><span class="tag">Testing</span></dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+
+        <ul class="metrics" aria-label="Key figures">
+          <li><strong data-figure="levels">14</strong><span>original levels, each solved by a search in the tests</span></li>
+          <li><strong>0</strong><span>memory errors or leaks, under valgrind and AddressSanitizer</span></li>
+          <li><strong data-figure="tests">346</strong><span>tests, each counted once: in C, in a real terminal, on the WebAssembly build and in browsers</span></li>
+          <li><strong data-figure="wasm-size">44 KB</strong><span>of WebAssembly, uncompressed: the game of the terminal, its rules, its drawing and the bonus analysis</span></li>
+        </ul>
+
+        <section class="section" id="rules" aria-labelledby="rules-title">
+          <header class="section-head">
+            <p class="section-head__index">01</p>
+            <h2 id="rules-title">The subject's rules</h2>
+            <p>
+              The school's subject says what the game must do and which functions it may call.
+              Here are its rules, and the proof, taken from the compiled program on every push.
+            </p>
+          </header>
+          <div class="rules">
+            <article class="rules__card">
+              <h3>What the subject imposes</h3>
+              <dl class="rules__list">
+                <div>
+                  <dt>Binary</dt>
+                  <dd class="rules__tags"><span class="tag">my_sokoban</span><span class="tag">./my_sokoban map</span><span class="tag">-h</span></dd>
+                </div>
+                <div>
+                  <dt>Language</dt>
+                  <dd class="rules__tags"><span class="tag">C</span><span class="tag">ncurses</span></dd>
+                </div>
+                <div>
+                  <dt>Makefile</dt>
+                  <dd class="rules__tags"><span class="tag">all</span><span class="tag">re</span><span class="tag">clean</span><span class="tag">fclean</span></dd>
+                </div>
+                <div>
+                  <dt>Map</dt>
+                  <dd>Only spaces, newlines and <code>#</code> <code>X</code> <code>O</code> <code>P</code>. Anything else is an invalid map.</dd>
+                </div>
+                <div>
+                  <dt>Keys</dt>
+                  <dd>The arrow keys move; the space bar resets the game.</dd>
+                </div>
+                <div>
+                  <dt>The end</dt>
+                  <dd>Every box on storage: exit status 0. No box can move any more: 1. The last turn is printed before exiting.</dd>
+                </div>
+                <div>
+                  <dt>Resize</dt>
+                  <dd>While the terminal is too small for the map, a centred message asks to enlarge it.</dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>A message on the error output, then exit status 84.</dd>
+                </div>
+                <div>
+                  <dt>Bonuses</dt>
+                  <dd>Kept in <code>bonus/</code>: undo, and the levels of this page with their solutions.</dd>
+                </div>
+              </dl>
+            </article>
+            <article class="rules__card">
+              <h3>Authorized functions</h3>
+              <blockquote class="rules__quote">
+                <p>Every functions from the ncurses library are authorized. In addition: malloc, free, exit, (f)open, (f)close, (f)read, (f)write, getline, ioctl, usleep, sigaction, signal, stat, lstat, fstat.</p>
+              </blockquote>
+              <p>From the C library, the check accepts these and nothing else; any other import fails the build:</p>
+              <div id="subject-allowed"></div>
+              <p class="rules__card-note">No <code>printf</code>, <code>strlen</code> or <code>memset</code>: messages and numbers are written with <code>write</code>, and GCC is told not to turn plain loops into <code>memset</code> or <code>memcpy</code> calls.</p>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>Checked on every push</h3>
+              <p class="rules__intro">
+                CI builds my_sokoban for x86-64 Linux with the Makefile, in a Debian 13 image pinned
+                by digest, runs each rule, then lists what the binary imports and which library
+                defines each name.
+              </p>
+              <div id="subject-check"><p class="check__pending">Reading the recording of the check…</p></div>
+            </article>
+            <article class="rules__card rules__card--wide">
+              <h3>What "no box can move any more" means here</h3>
+              <ul class="rules__differences">
+                <li>A box can move when the player can walk, without pushing anything, to the square on one side of it while the square on the other side is free: no wall, no box.</li>
+                <li>When no box can move, nothing the player does can change the warehouse again: the game is lost, exit status 1. A box already on storage counts like the others: if it can still move, the game goes on.</li>
+                <li>A map may hold more storage locations than boxes; more boxes than storage locations is refused, since it could never be solved.</li>
+                <li><kbd>q</kbd> leaves the terminal game unsolved, with status 1 as well. The page has no <kbd>q</kbd>: it shows the status the binary would exit with instead, and offers undo and restart.</li>
+                <li>The bonus, <code>my_sokoban_bonus</code>, which this page runs, also ends the game with status 1 as soon as a move makes the level impossible, and says why. <code>my_sokoban</code> keeps the subject's rule as it is.</li>
+              </ul>
+              <div class="rules__source">
+                <a class="button" href="https://github.com/Studio-17/Epitech-Subjects/blob/main/Semester-1/B-PSU-100/My_sokoban/My_sokoban/B-PSU-100_my_sokoban.pdf" target="_blank" rel="noopener noreferrer">Read the subject</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="play" aria-labelledby="play-title">
+          <header class="section-head">
+            <p class="section-head__index">02</p>
+            <h2 id="play-title">Play</h2>
+            <p>
+              Each key goes to the C program, compiled to WebAssembly: it moves, pushes, decides
+              when the game is over and draws the board. Zoom in until the board is too small for
+              the map, and it asks, like the terminal, to be enlarged.
+            </p>
+            <p class="section-head__note">
+              This page runs the bonus build, <code>my_sokoban_bonus</code>: after every move it
+              checks whether the level can still be won, and ends the game as soon as it is proven
+              lost, where <code>my_sokoban</code> plays on until no box can move.
+            </p>
+          </header>
+          <div id="play-app" class="play" aria-busy="true">
+            <p class="loading">Loading the game…</p>
+          </div>
+        </section>
+
+        <section class="section" id="architecture" aria-labelledby="arch-title">
+          <header class="section-head">
+            <p class="section-head__index">03</p>
+            <h2 id="arch-title">How it works</h2>
+            <p>
+              One set of C files builds the terminal game and the WebAssembly module of this page.
+              Only what talks to the terminal changes.
+            </p>
+          </header>
+          <ol class="arch">
+            <li class="arch__col">
+              <h3 class="arch__label">The game, in C</h3>
+              <div class="arch__box arch__box--accent"><strong>map</strong><span>Reads the text in two passes: checks every character and count, then fills the squares. Every refusal says where and why.</span></div>
+              <div class="arch__box"><strong>game</strong><span>Moves, pushes, reset, the win, and the walk that tells whether any box can still move.</span></div>
+              <div class="arch__box"><strong>analysis (bonus)</strong><span>After each move: dead squares, frozen boxes, boxes that share too few storage locations, then an exact search with a budget of positions. A loss is declared only when it is proven.</span></div>
+              <div class="arch__box"><strong>screen, play</strong><span>Draws the map in the middle, or the message to enlarge; maps each key to its action.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">In the terminal</h3>
+              <div class="arch__box"><strong>ncurses</strong><span>The real library: newterm, cbreak, keypad, wgetch, which reports a resize as a key.</span></div>
+              <div class="arch__box"><strong>main, program, terminal</strong><span>Reads the file with stat, fopen and getline, waits for each key, asks the referee (the subject's rule, or the bonus analysis) whether the game is over, prints the last turn on exit.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">On this page</h3>
+              <div class="arch__box"><strong>a curses for the page</strong><span>ncurses does not exist in a browser. About <span data-figure="curses-lines">110</span> lines of C stand in for the five calls the game draws with (erase, move, mvaddch, mvaddnstr, refresh) on a grid of characters in memory.</span></div>
+              <div class="arch__box"><strong>api.c</strong><span>The loop turned inside out: the page sends each key to the same play_key, and gives the board's size in lines and columns, as a terminal reports a resize.</span></div>
+              <div class="arch__box"><strong>TypeScript</strong><span>Draws the grid the C code filled, cell by cell, and keeps levels and best scores. It decides no rule.</span></div>
+            </li>
+            <li class="arch__col">
+              <h3 class="arch__label">Proof</h3>
+              <div class="arch__box"><strong>a solver, in the tests</strong><span>Searches every position after each push, cheapest first: each level is solvable, and its shipped solution has the fewest moves.</span></div>
+              <div class="arch__box"><strong>the real binary</strong><span>Played in a pseudo-terminal: keys, resizes, the screen and the exit status.</span></div>
+            </li>
+          </ol>
+          <article class="proof" aria-labelledby="proof-title">
+            <h3 id="proof-title">Level 14, every position checked</h3>
+            <p>
+              Night shift has many ways to fail. A test walks every position its four boxes can
+              reach by pushes, works out exactly which can still be solved, and checks the verdict
+              of the analysis on each, as it is after the move that reaches it.
+            </p>
+            <dl class="figures">
+              <div class="figure"><dt>Positions reachable</dt><dd data-figure="states">101,720</dd></div>
+              <div class="figure"><dt>That can no longer be solved</dt><dd data-figure="unsolvable">94,490</dd></div>
+              <div class="figure"><dt>Pushes that lose a winnable game</dt><dd data-figure="fatal">12,583</dd></div>
+              <div class="figure"><dt>Lost with a named reason</dt><dd data-figure="named">93,732</dd></div>
+              <div class="figure"><dt>Lost by the search alone</dt><dd data-figure="search">758</dd></div>
+              <div class="figure"><dt>Declared lost while still winnable</dt><dd>0</dd></div>
+            </dl>
+            <p>
+              Each of those positions is declared lost on the very push that reaches it, every check
+              within <span data-figure="budget">1,000</span> positions of search, corrals included, and under <span data-figure="limit-ms">20</span> ms in WebAssembly. Two
+              traps players fall into:
+            </p>
+            <ul class="traps">
+              <li>Pushing the upper middle box up against the top wall: it can still slide along it, but no storage location lies there, so the game ends on that push.</li>
+              <li>Pushing a box one square past the leftmost storage location: it lands in the corner beside it, and can never come out again.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="section" id="quality" aria-labelledby="quality-title">
+          <header class="section-head">
+            <p class="section-head__index">04</p>
+            <h2 id="quality-title">Tested in the terminal and here</h2>
+            <p>The continuous integration runs every suite on each push.</p>
+          </header>
+          <ul class="quality">
+            <li class="quality__item"><strong data-figure="criterion">122</strong><h3>Unit tests</h3><p>Criterion, module by module: map, rules, the loss on <span data-figure="random-maps">3,000</span> random maps, screen, keys, failed allocations, the page's entry points, and the bonus analysis against a complete solver on <span data-figure="random-maps-analysis">5,000</span> more. With the terminal tests, <span data-figure="coverage-lines">99%</span> of the lines and <span data-figure="coverage-branches">96%</span> of the branches run.</p></li>
+            <li class="quality__item"><strong data-figure="pytest">62</strong><h3>Terminal tests</h3><p>Both binaries in a pseudo-terminal: arrows, space, resizes, errors, exit statuses, every level solved by typing its solution, the bonus ending a hopeless game with its reason.</p></li>
+            <li class="quality__item"><strong>0</strong><h3>Memory errors or leaks</h3><p>Every test again under AddressSanitizer and UBSan, and under valgrind, where a lost block fails the run.</p></li>
+            <li class="quality__item"><strong><span data-figure="vitest">135</span> + <span data-figure="playwright">27</span></strong><h3>Web tests</h3><p>Vitest drives the WebAssembly build on the same maps and messages as the binary, every trap and every solution under <span data-figure="limit-ms">20</span> ms a move; Playwright plays this page on a desktop, a Pixel 7 and an iPhone 15, under the production CSP.</p></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Epitech project (2023). Designed and built by Arthur Dos Santos.</p>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/arthurepitech">GitHub</a>
+          <a href="https://www.linkedin.com/in/arthur-dossantos-tech/">LinkedIn</a>
+          <a href="./third-party.html">Third-party software</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Emscripten runtime",
+    "part": "The JavaScript glue of the game, and in its WebAssembly the heap size, sbrk and stack helpers of Emscripten's system libraries",
+    "version": "7.0.1",
+    "licence": "MIT",
+    "url": "https://github.com/emscripten-core/emscripten",
+    "text": "emscripten.txt",
+    "shippedWith": "src/wasm/",
+    "pinnedIn": { "file": "Makefile", "pattern": "emscripten/emsdk:([0-9.]+)" },
+    "purl": "pkg:github/emscripten-core/emscripten@7.0.1"
+  },
+  {
+    "name": "musl libc",
+    "part": "__errno_location, the only part of the C library the linker keeps in the WebAssembly, as modified by Emscripten 7.0.1",
+    "version": "1.2.6",
+    "licence": "MIT",
+    "url": "https://musl.libc.org",
+    "text": "musl.txt",
+    "shippedWith": "src/wasm/",
+    "purl": "pkg:generic/musl@1.2.6"
+  },
+  {
+    "name": "dlmalloc",
+    "part": "The memory allocator compiled into the WebAssembly by Emscripten 7.0.1",
+    "version": "2.8.6",
+    "licence": "CC0-1.0",
+    "url": "https://gee.cs.oswego.edu/dl/html/malloc.html",
+    "text": null,
+    "note": "Released to the public domain: no notice is required.",
+    "shippedWith": "src/wasm/",
+    "purl": "pkg:generic/dlmalloc@2.8.6"
+  }
+]

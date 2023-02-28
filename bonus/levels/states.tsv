@@ -1,0 +1,20 @@
+# Written by make states (tests/solver/states.c): per level, the positions
+# reachable by pushes, those that cannot be solved, the pushes that lose a
+# solvable level, how many unsolvable positions each reason proves (ahead:
+# settled ahead of time, in bonus/settled.c), and the most positions one
+# check expanded.
+# file	states	unsolvable	fatal	stuck	corner	wall	dead-square	frozen	diagonal	matching	corral	search	ahead	max-nodes
+01.txt	18	10	8	4	0	6	0	0	0	0	0	0	0	4
+02.txt	378	333	112	24	64	245	0	0	0	0	0	0	0	9
+03.txt	771	633	238	54	194	383	0	0	0	0	2	0	0	47
+04.txt	122	64	67	23	35	0	0	0	2	2	2	0	0	14
+05.txt	6500	5891	962	209	1143	4526	0	12	0	0	0	1	0	26
+06.txt	1233	1057	371	80	483	370	0	54	24	0	38	8	0	81
+07.txt	771	747	37	64	216	464	0	3	0	0	0	0	0	13
+08.txt	7678	6698	1165	135	1331	5148	0	62	5	0	16	1	0	35
+09.txt	1332	1113	364	71	345	645	0	30	4	0	11	7	0	29
+10.txt	15057	14201	2566	300	5316	8433	0	0	130	0	20	2	0	70
+11.txt	28964	28162	1162	1146	12930	13827	0	40	16	0	169	34	0	54
+12.txt	3308	2957	574	173	1476	873	0	14	48	0	302	71	0	397
+13.txt	100244	86363	24760	1384	58838	16032	0	3490	654	221	5490	80	174	996
+14.txt	101720	94490	12583	1058	38546	51398	0	1578	210	0	942	758	0	1000
