@@ -1,0 +1,18 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/main.ts",
+    "scripts/build-levels.mjs",
+    "scripts/sbom.ts",
+    "tests/**/*.ts"
+  ],
+  "project": [
+    "src/**/*.ts",
+    "scripts/**/*.{ts,mjs}",
+    "tests/**/*.ts"
+  ],
+  "ignore": [
+    "src/wasm/**",
+    "src/generated/**"
+  ]
+}

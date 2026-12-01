@@ -1,0 +1,29 @@
+# What the subject (B-PSU-100 my_sokoban, edition 2.2) authorizes, read by ci/check_subject.py.
+# "Every functions from the ncurses library are authorized": each library ncurses ships as.
+library libncurses.so.6
+library libncursesw.so.6
+library libtinfo.so.6
+# "In addition, the following system calls and functions are allowed", from the C library:
+# malloc, free, exit
+malloc
+free
+exit
+# (f)open, (f)close, (f)read, (f)write
+open
+fopen
+close
+fclose
+read
+fread
+write
+fwrite
+# getline, ioctl, usleep, sigaction, signal
+getline
+ioctl
+usleep
+sigaction
+signal
+# stat, lstat, fstat
+stat
+lstat
+fstat

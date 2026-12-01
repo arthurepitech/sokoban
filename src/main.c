@@ -1,23 +1,22 @@
 /*
-** EPITECH PROJECT, 2022
-** Sokoban
+** EPITECH PROJECT, 2023
+** my_sokoban
 ** File description:
-** main
+** ./my_sokoban map: 0 when solved, 1 when no box can move, 84 on error
 */
 
-#include "../include/sokoban.h"
+#include "referee.h"
 
-int main(int ac, char **av)
+static game_status_t subject_rule(void *data, game_t *game)
 {
-    if (ac != 2) {
-        return 84;
-    }
-    if (my_strcmp(av[1], "-h") == 0) {
-        display_help();
-        return 0;
-    }
-    my_sokoban_t *s = malloc(sizeof(my_sokoban_t));
-    my_sokoban(s, av[1]);
-    free(s);
-    return 0;
+    (void)data;
+    return game_status(game);
+}
+
+int main(int argc, char **argv)
+{
+    static const referee_t SUBJECT = { .name = "my_sokoban",
+        .judge = subject_rule };
+
+    return program_run(argc, argv, &SUBJECT);
 }
