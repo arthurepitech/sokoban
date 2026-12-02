@@ -1,0 +1,17 @@
+# Each invalid map, and the message my_sokoban prints for it on the error output, after
+# "my_sokoban: <path>: ". The functional tests check the binary against it, the web tests
+# the WebAssembly build: both read the maps with the same C code.
+empty.txt	the map is empty
+blank.txt	the map is empty
+lowercase.txt	line 2, column 4: 'x' is not allowed: a map holds only spaces, newlines, '#', 'X', 'O' and 'P'
+tab.txt	line 2, column 3: a tab is not allowed: a map holds only spaces, newlines, '#', 'X', 'O' and 'P'
+windows.txt	line 1, column 6: a carriage return (a Windows line ending) is not allowed: a map holds only spaces, newlines, '#', 'X', 'O' and 'P'
+accent.txt	line 3, column 5: the byte 0xc3 is not allowed: a map holds only spaces, newlines, '#', 'X', 'O' and 'P'
+nul.txt	line 3, column 3: the byte 0x00 is not allowed: a map holds only spaces, newlines, '#', 'X', 'O' and 'P'
+no_player.txt	no player 'P' on the map
+two_players.txt	line 3, column 4: a second player 'P', the map needs exactly one
+no_box.txt	no box 'X' on the map
+too_few_storage.txt	2 boxes 'X' but only 1 storage location 'O'
+not_closed.txt	line 2, column 8: the map is not closed: the player can walk off it here
+unreachable_box.txt	line 3, column 7: the player can never reach this box 'X': it is in a room closed by walls
+unreachable_storage.txt	line 2, column 6: the player can never reach this storage location 'O': it is in a room closed by walls

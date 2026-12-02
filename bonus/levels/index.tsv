@@ -1,0 +1,17 @@
+# The levels of the page: file, name, the solution with the fewest moves (u d l r walk,
+# U D L R push). Original designs for this project; tests/unit/test_levels.c replays each
+# solution through the rules of the game and checks with a solver that none is shorter.
+01.txt	First crate	rRurD
+02.txt	Side by side	RRRllldRRR
+03.txt	Back room	RRRRRdrUlllluullDldRRRRRR
+04.txt	Corner shop	uRuurrddLdLLulDrrUUdrruulLL
+05.txt	Pallet rack	rDldRRRRRRRurDrdLuuulllDDuullDD
+06.txt	Turntable	UdddrruuLrddlllluuuurRdDLrDurruuL
+07.txt	Freight lift	rrDDuurrdddlLrruuLulDDuulldRurD
+08.txt	Loading dock	uuuurrdDDullddrRRRlluuuurrdDDuuurrdDD
+09.txt	Narrow aisle	rDDrdLLLLLruuurrdDrdLLLrruuLulDD
+10.txt	Cold storage	uurrDDDulluRurDDuurDDDurruLulDD
+11.txt	Inventory	uuurDRurDDulllddrUluRRurDrrurrDLulDDurrrddlUruLLulD
+12.txt	Zigzag	dRurDDDuRRuurrddLLLrddlLLruUluurDDDurruurDrdLLLrddlLuUluurDDD
+13.txt	Cross dock	luuruulLdDDldRuulluuRurDrrrRdDDrdLuurruuLulD
+14.txt	Night shift	rrRRurDDuuruurrddLdddlLLLrruuuluurDDDDuuuurrrddlLrdddlLLruuluurDDDuurrdddlLuulllluluRRRRurDDDD

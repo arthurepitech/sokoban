@@ -1,0 +1,36 @@
+# Per level, moves (u d l r walk, U D L R push) whose last push loses the level, and the
+# reason the analysis gives (the names of the page, web/src/core/model.ts). Every move but the
+# last leaves the level winnable; tests/unit/test_levels.c checks that the analysis says so,
+# and that the solver of tests/solver finds no solution after the last one.
+01.txt	rRR	wall
+02.txt	RD	wall
+03.txt	U	wall
+04.txt	R	corner
+05.txt	rDD	corner
+05.txt	rDldRRRU	wall
+06.txt	R	wall
+06.txt	UdL	search
+06.txt	UdddrruuLrddlllluuuurRR	corner
+07.txt	rrDL	wall
+07.txt	rrDDuurrdddlLL	corner
+08.txt	rruUU	wall
+08.txt	uudududurluurrdDDuduudrRlrddlLL	corner
+08.txt	rlrrllrluuuurldurrdDDulruurrdDudlrD	corral
+09.txt	dR	wall
+09.txt	rrdL	stuck
+09.txt	rDDulD	frozen
+09.txt	rDDulLrrulllDD	diagonal
+09.txt	dDuLulDD	corral
+09.txt	dDrdurldLLLudrlrrllrrurdlrluuLulDD	search
+10.txt	uurrDL	wall
+10.txt	uurrDDDulluRurDDuurDDDL	diagonal
+11.txt	uuurDD	corner
+11.txt	uuurDRurDDulllddrUU	wall
+11.txt	uuurDRurDDulllddrUluRRurDrrurrDLulDDurrD	stuck
+12.txt	dRurDDDuRRR	corner
+12.txt	dRurDDDuRRuR	wall
+12.txt	dRurDDDuRRuurrddLLLrddlLLruUluurDDDurruurDrdLLLrddlLuUU	stuck
+13.txt	luuruulLL	corner
+13.txt	luuruulLdDDldRuulluuRurDrrrRdDDrdLL	frozen
+14.txt	rrRRurU	wall
+14.txt	rrRRurDDuuruurrddLdddlLLLL	corner
